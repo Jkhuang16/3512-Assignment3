@@ -37,6 +37,9 @@ app.listen(port, () => {
 
 // /api/paintings
 // Returns JSON for all paintings
+app.get(`/api/paintings`, (req, resp) => {
+    resp.json(paintings);
+})
 
 
 // /api/painting/id
