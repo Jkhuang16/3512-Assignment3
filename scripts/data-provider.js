@@ -1,3 +1,6 @@
+/* Module for converting artist, gallery, painting, JSON files*/
+
+
 const path = require("path");
 const fs = require("fs");
 
