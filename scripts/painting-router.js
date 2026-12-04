@@ -6,7 +6,6 @@ const paintings = provider.paintings;
 /* Module for jsonMessage function that takes a message and returns as json error message */
 const {jsonMessage} = require('./jsonMessage.js');
 
-
 // /api/paintings
 // Returns JSON for all paintings
 const handleAllPaintings = (app) => {
@@ -14,7 +13,6 @@ const handleAllPaintings = (app) => {
         resp.json(paintings);
     });
 }
-
 
 // /api/painting/id
 // Returns JSON for the single painting whose id matches the provided id.
@@ -30,7 +28,6 @@ const handleSinglePaintingId = (app) => {
     });
 }
 
-
 // /api/painting/gallery/id
 // Returns JSON for the paintings whose gallery id matches the provided gallery id.
 const handlePaintingAndGalleryId = (app) => {
@@ -45,7 +42,6 @@ const handlePaintingAndGalleryId = (app) => {
     });
 }
 
-
 // /api/painting/artist/id
 // Returns JSON for the paintings whose artist id matches the provided artist id.
 const handlePaintingArtistId = (app) => {
@@ -59,7 +55,6 @@ const handlePaintingArtistId = (app) => {
         }
     });
 }
-
 
 // /api/painting/year/min/max
 // Returns all paintings whose yearOfWork field is between the two supplied values.

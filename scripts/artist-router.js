@@ -16,7 +16,6 @@ const handleAllArtists = (app) => {
     });
 }
 
-
 // /api/artists/country
 // Returns JSON for all artists from the specified country. This should be case insensitive.
 const handleArtistSpecifiedCountry = (app) => {
@@ -31,11 +30,9 @@ const handleArtistSpecifiedCountry = (app) => {
     });
 }
 
-
 // /api/artists/year/country/min/max
 // Changed order to /country/min/max to follow marking guideline instead of assignment guideline order
 // Returns JSON for all artists from the specified country whose years are between the two provided years. This should be case insensitive.
-
 const handleArtistCountryAndYears = (app) => {
     app.get('/api/artists/year/:country/:min/:max', (req, resp) => {
         const min = Number(req.params.min);
@@ -55,7 +52,6 @@ const handleArtistCountryAndYears = (app) => {
             resp.json(jsonMessage(`No artists were found that are from ${countryToMatch} and lived between ${min} and ${max}.`));
         }
     });
-
 }
 
 //exporting artist route handlers
