@@ -1,5 +1,6 @@
 # COMP 3512 Assignment #3
 Jack Huang 201730589
+
 Due Wed December 9th, 2026 at midnight
 
 ## Overview
