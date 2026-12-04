@@ -71,7 +71,7 @@ app.get(`/api/painting/gallery/:id`, (req, resp) => {
     }else{
         resp.json(jsonMessage(` Gallery ID:${idToMatch} does not match any paintings!`))
     }
-})
+});
 
 // /api/painting/artist/id
 // Returns JSON for the paintings whose artist id matches the provided artist id.
@@ -83,11 +83,20 @@ app.get(`/api/painting/artist/:id`, (req, resp) => {
     }else{
         resp.json(jsonMessage(` Artist id ${idToMatch} does not match any paintings!`));
     }
-})
+});
 
 // /api/painting/year/min/max
 // Returns all paintings whose yearOfWork field is between the two supplied values.
-
+app.get(`/api/painting/year/:min/:max`, (req, resp) => {
+    const minValue = Number(req.params.min);
+    const maxValue = Number(req.params.max);
+    const matchingPaintings = paintings.filter(eachPainting => eachPainting.yearOfWork <= maxValue && eachPainting.yearOfWork >= minValue);
+    if(matchingPaintings.length > 0){
+        resp.json(matchingPaintings);
+    }else{
+        resp.json(jsonMessage(` No paintings exist between the years ${minValue} and ${maxValue}.`));
+    }
+});
 
 // /api/painting/title/text
 // Returns JSON for the paintings whose title contains (somewhere) the provided text. This search should be case insensitive.
