@@ -12,7 +12,9 @@ We have been provided with three data (JSON) files (one for artists, one for gal
 
 ## Built with
 Node JS - JS Runtime
+
 Express - Routing
+
 Render - For Deployment 
 
 ## API Functionality
