@@ -29,9 +29,9 @@ app.get('/api/paintings', (req, resp) => {
 app.get('/api/painting/:id', (req, resp) => {
     const idToMatch = Number(req.params.id);
     const matchingPainting = paintings.find(eachPainting => eachPainting.paintingID == idToMatch);
-    if(matchingPainting){
+    if (matchingPainting) {
         resp.json(matchingPainting)
-    }else{
+    } else {
         resp.json(jsonMessage(` ${idToMatch} does not match any paintings!`));
     }
 });
@@ -41,9 +41,9 @@ app.get('/api/painting/:id', (req, resp) => {
 app.get('/api/painting/gallery/:id', (req, resp) => {
     const idToMatch = Number(req.params.id);
     const matchingGallery = paintings.filter(eachPainting => Number(eachPainting.gallery.galleryID) == idToMatch);
-    if(matchingGallery.length > 0){
+    if (matchingGallery.length > 0) {
         resp.json(matchingGallery);
-    }else{
+    } else {
         resp.json(jsonMessage(` Gallery ID:${idToMatch} does not match any paintings!`))
     }
 });
@@ -53,9 +53,9 @@ app.get('/api/painting/gallery/:id', (req, resp) => {
 app.get('/api/painting/artist/:id', (req, resp) => {
     const idToMatch = Number(req.params.id);
     const matchingPaintings = paintings.filter(eachPainting => eachPainting.artist.artistID == idToMatch);
-    if(matchingPaintings.length > 0){
+    if (matchingPaintings.length > 0) {
         resp.json(matchingPaintings);
-    }else{
+    } else {
         resp.json(jsonMessage(` Artist id ${idToMatch} does not match any paintings!`));
     }
 });
@@ -65,14 +65,14 @@ app.get('/api/painting/artist/:id', (req, resp) => {
 app.get('/api/painting/year/:min/:max', (req, resp) => {
     let minValue = Number(req.params.min);
     let maxValue = Number(req.params.max);
-    if(minValue > maxValue){
+    if (minValue > maxValue) {
         resp.json(jsonMessage(` Your min ${minValue} and max ${maxValue} are likely reversed and invalid.`));
         return;
     };
     const matchingPaintings = paintings.filter(eachPainting => eachPainting.yearOfWork <= maxValue && eachPainting.yearOfWork >= minValue);
-    if(matchingPaintings.length > 0){
+    if (matchingPaintings.length > 0) {
         resp.json(matchingPaintings);
-    }else{
+    } else {
         resp.json(jsonMessage(` No paintings exist between the years ${minValue} and ${maxValue}.`));
     }
 });
@@ -83,9 +83,9 @@ app.get('/api/painting/year/:min/:max', (req, resp) => {
 app.get('/api/painting/title/:text', (req, resp) => {
     const textToMatch = req.params.text.toLowerCase();
     const matchingPaintings = paintings.filter(eachPainting => eachPainting.title.toLowerCase().includes(textToMatch));
-    if(matchingPaintings.length > 0){
+    if (matchingPaintings.length > 0) {
         resp.json(matchingPaintings)
-    }else{
+    } else {
         resp.json(jsonMessage(` The title ${textToMatch} does not match any paintings!`));
     }
 });
@@ -104,10 +104,10 @@ app.get('/api/artists', (req, resp) => {
 app.get('/api/artists/:country', (req, resp) => {
     const countryToMatch = req.params.country.toLowerCase();
     const matchingArtists = artists.filter(eachArtist => eachArtist.Nationality.toLowerCase() == countryToMatch);
-    if(matchingArtists.length > 0){
+    if (matchingArtists.length > 0) {
         resp.json(matchingArtists);
-    }else{
-        resp.json(jsonMessage (`No artists in the list come from ${countryToMatch}.`));
+    } else {
+        resp.json(jsonMessage(`No artists in the list come from ${countryToMatch}.`));
     }
 });
 
@@ -119,20 +119,20 @@ app.get('/api/artists/year/:country/:min/:max', (req, resp) => {
     const min = Number(req.params.min);
     const max = Number(req.params.max);
     const countryToMatch = req.params.country.toLowerCase();
-    if(min > max ){
-        resp.json(jsonMessage (`Your min year ${min} and max year ${max} is reversed. Please try again.`));
+    if (min > max) {
+        resp.json(jsonMessage(`Your min year ${min} and max year ${max} is reversed. Please try again.`));
         return;
     }
-    const matchingArtists = artists.filter(eachArtist => 
+    const matchingArtists = artists.filter(eachArtist =>
         eachArtist.Nationality.toLowerCase() == countryToMatch &&
-        Number(eachArtist.YearOfBirth) >= min && Number(eachArtist.YearOfDeath) <= max);
+        Number(eachArtist.YearOfBirth) >= min && Number(eachArtist.YearOfBirth) <= max);
 
-        if(matchingArtists.length > 0) {
-            resp.json(matchingArtists);
-        }else{
-            resp.json(jsonMessage(`No artists were found that are from ${countryToMatch} and lived between ${min} and ${max}.`));
-        }
-    });
+    if (matchingArtists.length > 0) {
+        resp.json(matchingArtists);
+    } else {
+        resp.json(jsonMessage(`No artists were found that are from ${countryToMatch} and lived between ${min} and ${max}.`));
+    }
+});
 
 //GALLERIES START------------------------------------------------------------------------------------------------
 
@@ -149,9 +149,9 @@ app.get('/api/galleries', (req, resp) => {
 app.get('/api/galleries/:country', (req, resp) => {
     const countryToMatch = req.params.country.toLowerCase();
     const matchingGalleries = galleries.filter(eachGallery => eachGallery.GalleryCountry.toLowerCase() == countryToMatch);
-    if(matchingGalleries.length > 0){
+    if (matchingGalleries.length > 0) {
         resp.json(matchingGalleries);
-    }else{
+    } else {
         resp.json(jsonMessage(`No galleries from the dataset is from ${countryToMatch}`));
     }
 });

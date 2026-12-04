@@ -1,4 +1,4 @@
-/* Module for handling specific requests/routes for stock data */
+/* Module for handling specific requests/routes for artist data */
 const provider = require('data-provider.js');
 const artists = provider.data;
 
@@ -16,6 +16,7 @@ app.get('/api/artists', (req, resp) => {
 // /api/artists/year/min/max/country
 // Returns JSON for all artists from the specified country whose years are between the two provided years. This should be case insensitive.
 // return all the stocks when a root request arrives
+
 const handleAllStocks = (artists, app) => {
 };
 // return just the requested stock
