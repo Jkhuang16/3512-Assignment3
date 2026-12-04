@@ -5,7 +5,7 @@ const app = express();
 
 //port set to 8888 because localhost:8080 wouln't work because I had lab13 running as localhost:8080 already... (spent too lond debugging that)
 //https://render.com/docs/web-services
- port = process.env.PORT || 8888;
+let port = process.env.PORT || 8888;
 
 //API Functionality START ----------------------------------------------------------------------------------------------------
 
