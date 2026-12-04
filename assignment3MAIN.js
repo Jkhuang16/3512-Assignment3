@@ -33,26 +33,57 @@ app.listen(port, () => {
     console.log("Server running at port=" + port);
 });
 
+//Function to return error message in JSON format 
+const jsonMessage = (msg) => {
+return { error : msg };
+};
+
 //API Functionality START --------------------
+
+//PAINTINGS START------------------------------------------------------------------------------------------------
 
 // /api/paintings
 // Returns JSON for all paintings
 app.get(`/api/paintings`, (req, resp) => {
     resp.json(paintings);
-})
+});
 
 
 // /api/painting/id
 // Returns JSON for the single painting whose id matches the provided id.
-
+app.get(`/api/painting/:id`, (req, resp) => {
+    const idToMatch = Number(req.params.id);
+    const matchingPainting = paintings.find(eachPainting => eachPainting.paintingID == idToMatch);
+    if(matchingPainting){
+        resp.json(matchingPainting)
+    }else{
+        resp.json(jsonMessage(` ${idToMatch} does not match any painting!`));
+    }
+});
 
 // /api/painting/gallery/id
 // Returns JSON for the paintings whose gallery id matches the provided gallery id.
-
+app.get(`/api/painting/gallery/:id`, (req, resp) => {
+    const idToMatch = Number(req.params.id);
+    const matchingGallery = paintings.filter(eachPainting => Number(eachPainting.gallery.galleryID) == idToMatch);
+    if(matchingGallery.length > 0){
+        resp.json(matchingGallery);
+    }else{
+        resp.json(jsonMessage(` Gallery ID:${idToMatch} does not match any paintings!`))
+    }
+})
 
 // /api/painting/artist/id
 // Returns JSON for the paintings whose artist id matches the provided artist id.
-
+app.get(`/api/painting/artist/:id`, (req, resp) => {
+    const idToMatch = Number(req.params.id);
+    const matchingPaintings = paintings.filter(eachPainting => eachPainting.artist.artistID == idToMatch);
+    if(matchingPaintings.length > 0){
+        resp.json(matchingPaintings);
+    }else{
+        resp.json(jsonMessage(` Artist id ${idToMatch} does not match any paintings!`));
+    }
+})
 
 // /api/painting/year/min/max
 // Returns all paintings whose yearOfWork field is between the two supplied values.
@@ -61,7 +92,7 @@ app.get(`/api/paintings`, (req, resp) => {
 // /api/painting/title/text
 // Returns JSON for the paintings whose title contains (somewhere) the provided text. This search should be case insensitive.
 
-
+//ARTISTS START------------------------------------------------------------------------------------------------
 // /api/artists
 // Returns JSON for all artists
 
@@ -73,6 +104,8 @@ app.get(`/api/paintings`, (req, resp) => {
 // /api/artists/year/min/max/country
 // Returns JSON for all artists from the specified country whose years are between the two provided years. This should be case insensitive.
 
+
+//GALLERIES START------------------------------------------------------------------------------------------------
 
 // /api/galleries
 // Returns JSON for all galleries
