@@ -1,6 +1,6 @@
 # COMP 3512 Assignment #3
-<p>Jack Huang 201730589</p>
-<p>Due Wed December 9th, 2026 at midnight</p>
+Jack Huang 201730589
+Due Wed December 9th, 2026 at midnight
 
 ## Overview
 This assignment provides you with an opportunity to create an API in Node. The assignment APIs will
@@ -17,7 +17,6 @@ Render - For Deployment
 ## API Functionality
 API Specified Route - Functionality
 
-### Render Website - https://three512-assignment3.onrender.com
 ### Paintings
 
 * `/api/paintings` — Returns JSON for all paintings
@@ -62,4 +61,6 @@ API Specified Route - Functionality
 * [https://three512-assignment3.onrender.com/api/galleries](https://three512-assignment3.onrender.com/api/galleries)
 * [https://three512-assignment3.onrender.com/api/galleries/france](https://three512-assignment3.onrender.com/api/galleries/france)
 * [https://three512-assignment3.onrender.com/api/galleries/kcvhvxchbkcj](https://three512-assignment3.onrender.com/api/galleries/kcvhvxchbkcj)
-```[cite: 8, 13]
+  
+### Render Website - https://three512-assignment3.onrender.com
+
