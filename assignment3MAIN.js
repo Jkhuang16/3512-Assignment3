@@ -44,26 +44,26 @@ return { error : msg };
 
 // /api/paintings
 // Returns JSON for all paintings
-app.get(`/api/paintings`, (req, resp) => {
+app.get('/api/paintings', (req, resp) => {
     resp.json(paintings);
 });
 
 
 // /api/painting/id
 // Returns JSON for the single painting whose id matches the provided id.
-app.get(`/api/painting/:id`, (req, resp) => {
+app.get('/api/painting/:id', (req, resp) => {
     const idToMatch = Number(req.params.id);
     const matchingPainting = paintings.find(eachPainting => eachPainting.paintingID == idToMatch);
     if(matchingPainting){
         resp.json(matchingPainting)
     }else{
-        resp.json(jsonMessage(` ${idToMatch} does not match any painting!`));
+        resp.json(jsonMessage(` ${idToMatch} does not match any paintings!`));
     }
 });
 
 // /api/painting/gallery/id
 // Returns JSON for the paintings whose gallery id matches the provided gallery id.
-app.get(`/api/painting/gallery/:id`, (req, resp) => {
+app.get('/api/painting/gallery/:id', (req, resp) => {
     const idToMatch = Number(req.params.id);
     const matchingGallery = paintings.filter(eachPainting => Number(eachPainting.gallery.galleryID) == idToMatch);
     if(matchingGallery.length > 0){
@@ -75,7 +75,7 @@ app.get(`/api/painting/gallery/:id`, (req, resp) => {
 
 // /api/painting/artist/id
 // Returns JSON for the paintings whose artist id matches the provided artist id.
-app.get(`/api/painting/artist/:id`, (req, resp) => {
+app.get('/api/painting/artist/:id', (req, resp) => {
     const idToMatch = Number(req.params.id);
     const matchingPaintings = paintings.filter(eachPainting => eachPainting.artist.artistID == idToMatch);
     if(matchingPaintings.length > 0){
@@ -87,7 +87,7 @@ app.get(`/api/painting/artist/:id`, (req, resp) => {
 
 // /api/painting/year/min/max
 // Returns all paintings whose yearOfWork field is between the two supplied values.
-app.get(`/api/painting/year/:min/:max`, (req, resp) => {
+app.get('/api/painting/year/:min/:max', (req, resp) => {
     const minValue = Number(req.params.min);
     const maxValue = Number(req.params.max);
     const matchingPaintings = paintings.filter(eachPainting => eachPainting.yearOfWork <= maxValue && eachPainting.yearOfWork >= minValue);
@@ -99,7 +99,17 @@ app.get(`/api/painting/year/:min/:max`, (req, resp) => {
 });
 
 // /api/painting/title/text
-// Returns JSON for the paintings whose title contains (somewhere) the provided text. This search should be case insensitive.
+// Returns JSON for the paintings whose title contains (somewhere) the provided text. 
+// This search should be case insensitive.
+app.get('/api/painting/title/:text', (req, resp) => {
+    const textToMatch = req.params.text.toLowerCase();
+    const matchingPaintings = paintings.filter(eachPainting => eachPainting.title.toLowerCase().includes(textToMatch));
+    if(matchingPaintings.length > 0){
+        resp.json(matchingPaintings)
+    }else{
+        resp.json(jsonMessage(` The title ${textToMatch} does not match any paintings!`));
+    }
+});
 
 //ARTISTS START------------------------------------------------------------------------------------------------
 // /api/artists
